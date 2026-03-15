@@ -10,7 +10,7 @@ const chartTooltipStyle = {
 
 const AnalyticsPage = () => {
   // ==========================================
-  // BACKEND TEAMMATE NOTE: 
+  // NOTE:
   // Fetch aggregated macro-data for these 4 distinct chart arrays.
   // Group the data appropriately by time/day/month depending on the chart's needs.
   // ==========================================

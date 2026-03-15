@@ -12,7 +12,7 @@ const severityConfig = {
 
 const AlertsPage = () => {
   // ==========================================
-  // BACKEND TEAMMATE NOTE: 
+  // NOTE:
   // Fetch the `alerts` array from your database. Sort it by timestamp (newest first).
   // This array will power the UI mapping below automatically.
   // ==========================================

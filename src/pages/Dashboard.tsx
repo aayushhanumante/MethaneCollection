@@ -15,7 +15,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
   
   // ==========================================
-  // BACKEND TEAMMATE NOTE: 
+  // NOTE:
   // When the API is ready, replace these synchronous calculations with React state (`useState`).
   // Fetch the real data inside a `useEffect` hook or use `@tanstack/react-query` to pull from your endpoints.
   // ==========================================

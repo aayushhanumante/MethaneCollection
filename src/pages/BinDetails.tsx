@@ -18,7 +18,7 @@ const BinDetails = () => {
   const navigate = useNavigate();
 
   // ==========================================
-  // BACKEND TEAMMATE NOTE: 
+  // NOTE:
   // 1. Fetch the specific bin details using the `id` from params.
   // 2. Fetch the historical `methaneChartData` and `gasCollectionData` for this specific bin.
   // 3. Replace these constants with `useState` and `useEffect` (or React Query hooks).
