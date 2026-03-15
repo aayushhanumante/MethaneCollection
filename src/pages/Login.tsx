@@ -4,136 +4,165 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import logo from "@/assets/bioharvest-logo.png";
+
+const ParticleBackground = () => {
+  const particles = Array.from({ length: 25 });
+  return (
+    <div className="relative w-full h-full overflow-hidden">
+      {particles.map((_, i) => (
+        <div
+          key={i}
+          className={`absolute w-2 h-2 bg-green-400 rounded-full animate-particle`}
+          style={{
+            top: `${Math.random() * 100}%`,
+            left: `${Math.random() * 100}%`,
+            animationDelay: `${Math.random() * 3}s`,
+            animationDuration: `${2 + Math.random() * 3}s`,
+          }}
+        />
+      ))}
+      <style jsx>{`
+        @keyframes particleMove {
+          0% { transform: translateY(0) translateX(0); opacity: 0.5; }
+          50% { transform: translateY(-20px) translateX(10px); opacity: 1; }
+          100% { transform: translateY(0) translateX(0); opacity: 0.5; }
+        }
+        .animate-particle {
+          animation-name: particleMove;
+          animation-iteration-count: infinite;
+          animation-timing-function: ease-in-out;
+        }
+      `}</style>
+    </div>
+  );
+};
 
 const Login = () => {
   const navigate = useNavigate();
+  const [tab, setTab] = useState("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  
-  // State to trigger the deconstruction
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [isExiting, setIsExiting] = useState(false);
 
   const triggerDeconstruction = () => {
     setIsExiting(true);
-    
-    // Wait exactly 800ms for the pieces to fly off screen before loading the dashboard
-    setTimeout(() => {
-      navigate("/dashboard");
-    }, 800);
+    setTimeout(() => navigate("/dashboard"), 800);
   };
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    // ==========================================
-    // BACKEND TEAMMATE NOTE: 
-    // Run your Firebase auth here. On success, call `triggerDeconstruction()`.
-    // ==========================================
-    triggerDeconstruction();
-  };
-
-  const handleGoogleLogin = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     triggerDeconstruction();
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4 overflow-hidden">
-      
-      {/* The main card loses its background and shadow during exit to emphasize the pieces breaking apart */}
-      <Card className={`w-full max-w-md transition-all duration-700 ease-in-out ${
-        isExiting ? "bg-transparent border-transparent shadow-none" : "shadow-lg border-border/50 animate-in fade-in duration-1000"
-      }`}>
-        
-        {/* Header flies UP */}
-        <CardHeader className={`flex flex-col items-center gap-2 pb-2 transition-all duration-500 ease-in-out ${
-          isExiting ? "-translate-y-16 opacity-0 scale-90" : "translate-y-0 opacity-100"
-        }`}>
-          <img src={logo} alt="BIOharvest logo" className="h-20 w-20" />
-          <h1 className="text-2xl font-bold text-foreground">BIOharvest</h1>
-          <p className="text-sm text-muted-foreground">Smart CH₄ Collection System</p>
-        </CardHeader>
-        
-        <CardContent className="space-y-4 overflow-hidden p-6">
-          
-          {/* Google Button flies LEFT */}
-          <div className={`transition-all duration-500 delay-75 ease-in-out ${
-            isExiting ? "-translate-x-20 opacity-0" : "translate-x-0 opacity-100"
-          }`}>
-            <Button
-              variant="outline"
-              className="w-full gap-2 hover:bg-muted/50 transition-colors"
-              onClick={handleGoogleLogin}
-              disabled={isExiting}
+    <div className="flex min-h-screen bg-gradient-to-b from-background to-green-50 overflow-hidden">
+
+      {/* LEFT PANEL */}
+      <div className="relative w-1/2 hidden lg:flex items-center justify-center bg-green-50/30 p-8">
+        <div className="absolute inset-0">
+          <ParticleBackground />
+        </div>
+        <div className="relative text-center space-y-4 z-10">
+          <h2 className="text-3xl font-bold text-green-700">
+            Visualize Methane Flow in Real Time
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-sm mx-auto">
+            From sensors to dashboard — see your collection and safety insights at a glance.
+          </p>
+        </div>
+      </div>
+
+      {/* RIGHT PANEL: taller and slightly wider card */}
+      <div className="flex w-full lg:w-1/2 items-center justify-center p-8">
+        <Card
+          className={`w-full max-w-lg h-[700px] flex flex-col justify-center transition-all duration-700 ease-in-out ${
+            isExiting
+              ? "bg-transparent border-transparent shadow-none"
+              : "shadow-lg border-border/50 animate-in fade-in duration-1000"
+          }`}
+        >
+          <CardHeader className="flex flex-col items-center gap-6 pb-6">
+            <img src={logo} alt="BioHarvest logo" className="h-24 w-24" />
+            <h1 className="text-3xl font-bold text-foreground">BioHarvest</h1>
+            <p className="text-sm text-muted-foreground">Smart CH₄ Collection System</p>
+          </CardHeader>
+
+          {/* Tabs */}
+          <div className="flex justify-center mb-8 border-b border-border">
+            <button
+              className={`px-6 py-3 font-medium transition-colors ${
+                tab === "signin"
+                  ? "border-b-2 border-green-500 text-green-600"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+              onClick={() => setTab("signin")}
             >
-              <svg className="h-5 w-5" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
-                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>  
-                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>    
-              </svg>
-              Continue with Google
-            </Button>
+              Sign In
+            </button>
+            <button
+              className={`px-6 py-3 font-medium transition-colors ${
+                tab === "register"
+                  ? "border-b-2 border-green-500 text-green-600"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+              onClick={() => setTab("register")}
+            >
+              Register
+            </button>
           </div>
 
-          {/* Separator fades OUT */}
-          <div className={`flex items-center gap-3 transition-opacity duration-300 ${isExiting ? "opacity-0" : "opacity-100"}`}>
-            <Separator className="flex-1" />
-            <span className="text-xs text-muted-foreground">or</span>
-            <Separator className="flex-1" />
-          </div>
+          <CardContent className="space-y-6 p-8 flex flex-col justify-between flex-1">
+            <form onSubmit={handleSubmit} className="space-y-5 flex flex-col justify-center flex-1">
+              <div className="space-y-3">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="h-12"
+                />
+              </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            
-            {/* Email Input flies RIGHT */}
-            <div className={`space-y-2 transition-all duration-500 delay-100 ease-in-out ${
-              isExiting ? "translate-x-20 opacity-0" : "translate-x-0 opacity-100"
-            }`}>
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="admin@bioharvest.io"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="transition-colors focus-visible:ring-primary/50"
-                disabled={isExiting}
-              />
-            </div>
-            
-            {/* Password Input flies RIGHT slightly slower */}
-            <div className={`space-y-2 transition-all duration-500 delay-150 ease-in-out ${
-              isExiting ? "translate-x-24 opacity-0" : "translate-x-0 opacity-100"
-            }`}>
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="transition-colors focus-visible:ring-primary/50"
-                disabled={isExiting}
-              />
-            </div>
-            
-            {/* Submit Button drops DOWN */}
-            <div className={`transition-all duration-500 delay-200 ease-in-out ${
-              isExiting ? "translate-y-16 opacity-0" : "translate-y-0 opacity-100"
-            }`}>
-              <Button 
-                type="submit" 
-                className="w-full transition-shadow duration-300 hover:shadow-md"
-                disabled={isExiting}
+              <div className="space-y-3">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="h-12"
+                />
+              </div>
+
+              {tab === "register" && (
+                <div className="space-y-3">
+                  <Label htmlFor="confirmPassword">Confirm Password</Label>
+                  <Input
+                    id="confirmPassword"
+                    type="password"
+                    placeholder="••••••••"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    className="h-12"
+                  />
+                </div>
+              )}
+
+              <Button
+                type="submit"
+                className="w-full mt-4 py-4 text-lg transition-transform duration-300 hover:scale-105 hover:shadow-md"
               >
-                Sign In
+                {tab === "signin" ? "Sign In" : "Register"}
               </Button>
-            </div>
-
-          </form>
-        </CardContent>
-      </Card>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };

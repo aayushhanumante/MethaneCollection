@@ -4,7 +4,6 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-// Added the Welcome import here
 import Welcome from "./pages/Welcome"; 
 import Login from "./pages/Login";
 import AppLayout from "./components/AppLayout";
@@ -14,6 +13,7 @@ import MapPage from "./pages/MapPage";
 import AlertsPage from "./pages/AlertsPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
 import SettingsPage from "./pages/SettingsPage";
+import ProfilePage from "./pages/ProfilePage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -25,7 +25,6 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          {/* Set Welcome as the initial screen and moved Login to /login */}
           <Route path="/" element={<Welcome />} />
           <Route path="/login" element={<Login />} />
           
@@ -36,7 +35,9 @@ const App = () => (
             <Route path="alerts" element={<AlertsPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
             <Route path="settings" element={<SettingsPage />} />
+            <Route path="profile" element={<ProfilePage />} />
           </Route>
+          
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
