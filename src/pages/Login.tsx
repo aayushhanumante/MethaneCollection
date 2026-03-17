@@ -6,37 +6,14 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import logo from "@/assets/bioharvest-logo.png";
 
-const ParticleBackground = () => {
-  const particles = Array.from({ length: 25 });
-  return (
-    <div className="relative w-full h-full overflow-hidden">
-      {particles.map((_, i) => (
-        <div
-          key={i}
-          className={`absolute w-2 h-2 bg-green-400 rounded-full animate-particle`}
-          style={{
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 3}s`,
-            animationDuration: `${2 + Math.random() * 3}s`,
-          }}
-        />
-      ))}
-      <style jsx>{`
-        @keyframes particleMove {
-          0% { transform: translateY(0) translateX(0); opacity: 0.5; }
-          50% { transform: translateY(-20px) translateX(10px); opacity: 1; }
-          100% { transform: translateY(0) translateX(0); opacity: 0.5; }
-        }
-        .animate-particle {
-          animation-name: particleMove;
-          animation-iteration-count: infinite;
-          animation-timing-function: ease-in-out;
-        }
-      `}</style>
-    </div>
-  );
-};
+const particles = Array.from({ length: 35 }).map((_, i) => ({
+  id: i,
+  left: `${((i * 37.3 + 11) % 97) + 1}%`,
+  delay: `${((i * 1.7 + 0.5) % 12).toFixed(1)}s`,
+  duration: `${(((i * 3.1) % 10) + 10).toFixed(1)}s`,
+  size: `${(((i * 2.3) % 6) + 4).toFixed(0)}px`,
+  opacity: `${(((i * 0.17) % 0.5) + 0.4).toFixed(2)}`,
+}));
 
 const Login = () => {
   const navigate = useNavigate();
@@ -46,25 +23,65 @@ const Login = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isExiting, setIsExiting] = useState(false);
 
-  const triggerDeconstruction = () => {
-    setIsExiting(true);
-    setTimeout(() => navigate("/dashboard"), 800);
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
-    triggerDeconstruction();
+    setIsExiting(true);
+    setTimeout(() => navigate("/dashboard"), 300);
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-b from-background to-green-50 overflow-hidden">
+    <div className="relative flex min-h-screen bg-gradient-to-b from-background to-green-50/50 overflow-hidden">
+
+      <style>{`
+        .particle {
+          position: absolute;
+          bottom: -20px;
+          border-radius: 50%;
+          animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+          0% {
+            transform: translateY(0) translateX(0px);
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+          }
+          50% {
+            transform: translateY(-60vh) translateX(30px);
+          }
+          75% {
+            transform: translateY(-90vh) translateX(-20px);
+          }
+          100% {
+            transform: translateY(-120vh) translateX(10px);
+            opacity: 0;
+          }
+        }
+      `}</style>
+
+      {/* PARTICLE BACKGROUND */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {particles.map((p) => (
+          <span
+            key={p.id}
+            className="particle"
+            style={{
+              left: p.left,
+              animationDelay: p.delay,
+              animationDuration: p.duration,
+              width: p.size,
+              height: p.size,
+              background: `rgba(34, 197, 94, ${p.opacity})`,
+            }}
+          />
+        ))}
+      </div>
 
       {/* LEFT PANEL */}
       <div className="relative w-1/2 hidden lg:flex items-center justify-center bg-green-50/30 p-8">
-        <div className="absolute inset-0">
-          <ParticleBackground />
-        </div>
-        <div className="relative text-center space-y-4 z-10">
+        <div className="text-center space-y-4">
           <h2 className="text-3xl font-bold text-green-700">
             Visualize Methane Flow in Real Time
           </h2>
@@ -74,23 +91,31 @@ const Login = () => {
         </div>
       </div>
 
-      {/* RIGHT PANEL: taller and slightly wider card */}
+      {/* RIGHT PANEL */}
       <div className="flex w-full lg:w-1/2 items-center justify-center p-8">
         <Card
-          className={`w-full max-w-lg h-[700px] flex flex-col justify-center transition-all duration-700 ease-in-out ${
+          className={`w-full max-w-lg h-[700px] flex flex-col justify-center transition-all duration-500 ${
             isExiting
-              ? "bg-transparent border-transparent shadow-none"
-              : "shadow-lg border-border/50 animate-in fade-in duration-1000"
+              ? "opacity-0 translate-y-4"
+              : "opacity-100 translate-y-0 animate-in slide-in-from-bottom-4 duration-700"
           }`}
         >
           <CardHeader className="flex flex-col items-center gap-6 pb-6">
-            <img src={logo} alt="BioHarvest logo" className="h-24 w-24" />
-            <h1 className="text-3xl font-bold text-foreground">BioHarvest</h1>
-            <p className="text-sm text-muted-foreground">Smart CH₄ Collection System</p>
+            <img
+              src={logo}
+              alt="BioHarvest logo"
+              className="h-24 w-24 animate-in zoom-in-50 duration-500"
+            />
+            <h1 className="text-3xl font-bold text-foreground animate-in fade-in duration-500 animation-delay-200">
+              BioHarvest
+            </h1>
+            <p className="text-sm text-muted-foreground animate-in fade-in duration-500 animation-delay-300">
+              Smart CH₄ Collection System
+            </p>
           </CardHeader>
 
           {/* Tabs */}
-          <div className="flex justify-center mb-8 border-b border-border">
+          <div className="flex justify-center mb-8 border-b border-border animate-in fade-in duration-500 animation-delay-400">
             <button
               className={`px-6 py-3 font-medium transition-colors ${
                 tab === "signin"
@@ -113,8 +138,11 @@ const Login = () => {
             </button>
           </div>
 
-          <CardContent className="space-y-6 p-8 flex flex-col justify-between flex-1">
-            <form onSubmit={handleSubmit} className="space-y-5 flex flex-col justify-center flex-1">
+          <CardContent className="space-y-6 p-8 flex flex-col justify-between flex-1 animate-in fade-in duration-500 animation-delay-500">
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-5 flex flex-col justify-center flex-1"
+            >
               <div className="space-y-3">
                 <Label htmlFor="email">Email</Label>
                 <Input
@@ -141,7 +169,9 @@ const Login = () => {
 
               {tab === "register" && (
                 <div className="space-y-3">
-                  <Label htmlFor="confirmPassword">Confirm Password</Label>
+                  <Label htmlFor="confirmPassword">
+                    Confirm Password
+                  </Label>
                   <Input
                     id="confirmPassword"
                     type="password"
